@@ -35,4 +35,6 @@ fileignoreconfig:
   checksum: 8ac201820aa7d640bd69583f3b99360f079a2f7ef3c1c758c015e257d89490ff
 - filename: package-lock.json
   checksum: 5fcc315ed345806b8e439941607fea4f527f71c442021dc0c119bfabb98cafd5
+- filename: data/dummy.ts
+  checksum: f10dcd625f406b7f34450930233826db0e9dc744493a68834bcb664e37df53c3
 version: "1.0"
