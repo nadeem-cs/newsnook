@@ -1,0 +1,155 @@
+/* add Tailwind base styles, components, and utilities */
+@import "tailwindcss";
+
+/* Contentstack-inspired theme: blue primary, clean neutrals */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.02 264);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 264);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 264);
+  /* Contentstack blue primary (#0066FF) */
+  --primary: oklch(0.553 0.246 264);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0.01 264);
+  --secondary-foreground: oklch(0.25 0.02 264);
+  --muted: oklch(0.965 0.01 264);
+  --muted-foreground: oklch(0.5 0.02 264);
+  --accent: oklch(0.94 0.04 264);
+  --accent-foreground: oklch(0.25 0.02 264);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.91 0.01 264);
+  --input: oklch(0.91 0.01 264);
+  --ring: oklch(0.553 0.246 264);
+  /* Hero / dark band (Contentstack-style) */
+  --hero-bg: oklch(0.21 0.026 265);
+  --hero-foreground: oklch(0.98 0 0);
+}
+
+.dark {
+  --background: oklch(0.18 0.02 264);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.22 0.02 264);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.25 0.02 264);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.65 0.2 264);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.28 0.02 264);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.28 0.02 264);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.35 0.04 264);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.65 0.2 264);
+  --hero-bg: oklch(0.14 0.02 264);
+  --hero-foreground: oklch(0.98 0 0);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-hero-bg: var(--hero-bg);
+  --color-hero-foreground: var(--hero-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a[href]:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Newsletter subscribe success animation */
+@keyframes success-checkmark-circle {
+  0% {
+    stroke-dashoffset: 166;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes success-checkmark-stroke {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes success-pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.newsletter-success-circle {
+  animation: success-checkmark-circle 0.4s ease-in-out 0.2s both;
+}
+
+.newsletter-success-check {
+  animation: success-checkmark-stroke 0.3s ease-in-out 0.5s both;
+}
+
+.newsletter-success-pop {
+  animation: success-pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
